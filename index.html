@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANDAL - Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="background-blobs"></div>
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <h1>ANDAL</h1>
+                <p>Automated Network for Data Acquisition and Logging</p>
+            </div>
+            <div class="status-area">
+                <span id="connection-status" class="status-dot"></span>
+                <span id="last-update">Syncing...</span>
+            </div>
+        </header>
+
+        <!-- Gauges Grid -->
+        <div class="gauge-grid">
+            <!-- Temperature -->
+            <div class="card gauge-card">
+                <h3>Temperature (°C)</h3>
+                <div class="gauge-wrapper">
+                    <svg viewBox="0 0 100 60" class="gauge-svg">
+                        <path class="gauge-bg" d="M10 50 A 40 40 0 0 1 90 50" />
+                        <path id="gauge-temp-path" class="gauge-fill temp" d="M10 50 A 40 40 0 0 1 90 50" />
+                        <line id="needle-temp" class="needle" x1="50" y1="50" x2="15" y2="50" />
+                    </svg>
+                    <div id="val-temp" class="gauge-value">0.0</div>
+                </div>
+                <div class="high-low">
+                    <div class="stat"><span class="label">HIGH</span><span id="temp-high" class="val">--</span><span
+                            id="temp-high-time" class="time">--:--</span></div>
+                    <div class="stat"><span class="label">LOW</span><span id="temp-low" class="val">--</span><span
+                            id="temp-low-time" class="time">--:--</span></div>
+                </div>
+            </div>
+
+            <!-- Humidity -->
+            <div class="card gauge-card">
+                <h3>Humidity (%RH)</h3>
+                <div class="gauge-wrapper">
+                    <svg viewBox="0 0 100 60" class="gauge-svg">
+                        <path class="gauge-bg" d="M10 50 A 40 40 0 0 1 90 50" />
+                        <path id="gauge-hum-path" class="gauge-fill hum" d="M10 50 A 40 40 0 0 1 90 50" />
+                        <line id="needle-hum" class="needle" x1="50" y1="50" x2="15" y2="50" />
+                    </svg>
+                    <div id="val-hum" class="gauge-value">0</div>
+                </div>
+                <div class="high-low">
+                    <div class="stat"><span class="label">HIGH</span><span id="hum-high" class="val">--</span><span
+                            id="hum-high-time" class="time">--:--</span></div>
+                    <div class="stat"><span class="label">LOW</span><span id="hum-low" class="val">--</span><span
+                            id="hum-low-time" class="time">--:--</span></div>
+                </div>
+            </div>
+
+            <!-- Volume -->
+            <div class="card gauge-card">
+                <h3>Water Volume (m³)</h3>
+                <div class="gauge-wrapper">
+                    <svg viewBox="0 0 100 60" class="gauge-svg">
+                        <path class="gauge-bg" d="M10 50 A 40 40 0 0 1 90 50" />
+                        <path id="gauge-vol-path" class="gauge-fill vol" d="M10 50 A 40 40 0 0 1 90 50" />
+                        <line id="needle-vol" class="needle" x1="50" y1="50" x2="15" y2="50" />
+                    </svg>
+                    <div id="val-vol" class="gauge-value">0.00</div>
+                </div>
+                <div class="high-low">
+                    <div class="stat"><span class="label">HIGH</span><span id="vol-high" class="val">--</span><span
+                            id="vol-high-time" class="time">--:--</span></div>
+                    <div class="stat"><span class="label">LOW</span><span id="vol-low" class="val">--</span><span
+                            id="vol-low-time" class="time">--:--</span></div>
+                </div>
+            </div>
+
+            <!-- Level -->
+            <div class="card gauge-card">
+                <h3>Water Level (%)</h3>
+                <div class="gauge-wrapper">
+                    <svg viewBox="0 0 100 60" class="gauge-svg">
+                        <path class="gauge-bg" d="M10 50 A 40 40 0 0 1 90 50" />
+                        <path id="gauge-lvl-path" class="gauge-fill lvl" d="M10 50 A 40 40 0 0 1 90 50" />
+                        <line id="needle-lvl" class="needle" x1="50" y1="50" x2="15" y2="50" />
+                    </svg>
+                    <div id="val-lvl" class="gauge-value">0</div>
+                </div>
+                <div class="high-low">
+                    <div class="stat"><span class="label">HIGH</span><span id="lvl-high" class="val">--</span><span
+                            id="lvl-high-time" class="time">--:--</span></div>
+                    <div class="stat"><span class="label">LOW</span><span id="lvl-low" class="val">--</span><span
+                            id="lvl-low-time" class="time">--:--</span></div>
+                </div>
+            </div>
+
+            <!-- Debit -->
+            <div class="card gauge-card">
+                <h3>Debit Flow (m³/h)</h3>
+                <div class="gauge-wrapper">
+                    <svg viewBox="0 0 100 60" class="gauge-svg">
+                        <path class="gauge-bg" d="M10 50 A 40 40 0 0 1 90 50" />
+                        <path id="gauge-deb-path" class="gauge-fill deb" d="M10 50 A 40 40 0 0 1 90 50" />
+                        <line id="needle-deb" class="needle" x1="50" y1="50" x2="15" y2="50" />
+                    </svg>
+                    <div id="val-deb" class="gauge-value">0.0</div>
+                </div>
+                <div class="high-low">
+                    <div class="stat"><span class="label">HIGH</span><span id="deb-high" class="val">--</span><span
+                            id="deb-high-time" class="time">--:--</span></div>
+                    <div class="stat"><span class="label">LOW</span><span id="deb-low" class="val">--</span><span
+                            id="deb-low-time" class="time">--:--</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+            <div class="card chart-full">
+                <h3>Overall Parameter History (Last 24 Hours)</h3>
+                <div class="chart-container">
+                    <canvas id="mainChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
